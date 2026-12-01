@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVEL UP - Pengembangan Diri</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Ikon Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS utama -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="logo-icon">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <div class="logo-text">
+                <h2>LEVEL UP</h2>
+                <span>Menjadi Pribadi Lebih Baik</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MENU UTAMA</p>
+
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Beranda</span>
+            </button>
+
+            <button class="nav-link" data-page="routine">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Rutinitas Harian</span>
+            </button>
+
+            <button class="nav-link" data-page="fitness">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>Pusat Kebugaran</span>
+            </button>
+
+            <button class="nav-link" data-page="finance">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Keuangan</span>
+            </button>
+
+            <button class="nav-link" data-page="learning">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Pembelajaran</span>
+            </button>
+
+            <button class="nav-link" data-page="mindset">
+                <i class="fa-solid fa-brain"></i>
+                <span>Pola Pikir</span>
+            </button>
+
+            <button class="nav-link" data-page="grooming">
+                <i class="fa-solid fa-user"></i>
+                <span>Perawatan Diri</span>
+            </button>
+
+            <button class="nav-link" data-page="career">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Karier</span>
+            </button>
+
+            <p class="menu-label">RUANG PRIBADI</p>
+
+            <button class="nav-link" data-page="journal">
+                <i class="fa-solid fa-book"></i>
+                <span>Jurnal Saya</span>
+            </button>
+
+            <button class="nav-link" data-page="achievement">
+                <i class="fa-solid fa-trophy"></i>
+                <span>Pencapaian</span>
+            </button>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <span>LEVEL UP versi 1.0.0</span>
+            <p>Terus berkembang setiap hari.</p>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="menuToggle" class="menu-toggle" aria-label="Buka menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Beranda</h2>
+                    <p id="currentDate">Memuat tanggal...</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile-mini">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Pengguna</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- ================================== -->
+            <!-- HALAMAN BERANDA -->
+            <!-- ================================== -->
+
+            <section class="page-section active" id="dashboard">
+
+                <div class="page-header">
+                    <span class="eyebrow">RUANG PENGEMBANGAN DIRIMU</span>
+                    <h1>Selamat Datang di LEVEL UP</h1>
+                    <p>
+                        Bangun kebiasaan baik, tingkatkan kemampuan,
+                        dan jadilah versi terbaik dari dirimu setiap hari.
+                    </p>
+                </div>
+
+                <div class="dashboard-banner">
+                    <div>
+                        <span class="eyebrow">MULAI PERUBAHANMU</span>
+                        <h2>Kemajuan kecil tetaplah kemajuan.</h2>
+                        <p>Disiplin hari ini adalah investasi untuk masa depan.</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Ringkasan Aktivitas</h2>
+                        <p>Pantau perkembangan dirimu hari ini.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-black">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <span>Total Aktivitas</span>
+                        <h2 id="totalTasks">0</h2>
+                        <small>Aktivitas yang dicatat</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span>Aktivitas Selesai</span>
+                        <h2 id="completedTasks">0</h2>
+                        <small>Aktivitas terselesaikan</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span>Kemajuan</span>
+                        <h2 id="taskProgress">0%</h2>
+                        <small>Perkembangan aktivitasmu</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-purple">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <span>Total Catatan</span>
+                        <h2 id="totalJournal">0</h2>
+                        <small>Catatan jurnal pribadi</small>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Kemajuanmu</h3>
+                                <p>Persentase aktivitas yang telah diselesaikan.</p>
+                            </div>
+                        </div>
+
+                        <div class="progress-circle">
+                            <div class="circle-progress" id="progressCircle">
+                                <span id="circleProgress">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Aktivitas Hari Ini</h3>
+                                <p>Daftar kegiatan yang perlu kamu selesaikan.</p>
+                            </div>
+                        </div>
+
+                        <div id="dashboardTasks"></div>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Area Pengembangan Diri</h2>
+                        <p>Pilih bidang yang ingin kamu tingkatkan.</p>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h3>Bangun Kebiasaan Baik</h3>
+                        <p>Atur rutinitas dan kegiatan harianmu.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <h3>Jaga Kebugaran Tubuh</h3>
+                        <p>Tingkatkan kesehatan melalui olahraga.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-wallet"></i>
+                        <h3>Kelola Keuanganmu</h3>
+                        <p>Belajar mengatur pemasukan dan pengeluaran.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h3>Jangan Berhenti Belajar</h3>
+                        <p>Tambah pengetahuan dan keterampilan baru.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-brain"></i>
+                        <h3>Kembangkan Pola Pikir</h3>
+                        <p>Bangun pemikiran positif dan disiplin.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-user"></i>
+                        <h3>Rawat Dirimu</h3>
+                        <p>Perhatikan kebersihan dan penampilan diri.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <h3>Rencanakan Masa Depan</h3>
+                        <p>Susun tujuan pendidikan dan karier.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-book"></i>
+                        <h3>Tulis Ceritamu</h3>
+                        <p>Catat pengalaman dan perkembangan pribadi.</p>
+                    </div>
+
+                </div>
+
+                <div class="daily-reminder">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>PENGINGAT HARIAN</strong>
+                        <p>Disiplin lebih penting daripada motivasi.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN RUTINITAS HARIAN -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="routine">
+
+                <div class="page-header">
+                    <span class="eyebrow">BANGUN KEBIASAAN BAIK</span>
+                    <h1>Rutinitas Harian</h1>
+                    <p>
+                        Buat daftar aktivitas dan selesaikan satu per satu
+                        untuk membangun kebiasaan yang lebih baik.
+                    </p>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Aktivitas Saya</h3>
+                            <p>Tambahkan kegiatan yang ingin kamu lakukan.</p>
+                        </div>
+
+                        <span class="task-counter" id="routineCounter">
+                            0 Aktivitas
+                        </span>
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Contoh: Membaca buku selama 20 menit..."
+                            required
+                        >
+
+                        <button type="submit">
+                            <i class="fa-solid fa-plus"></i>
+                            Tambahkan
+                        </button>
+                    </form>
+
+                    <div id="routineTasks"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN PUSAT KEBUGARAN -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="fitness">
+
+                <div class="page-header">
+                    <span class="eyebrow">KEBUGARAN TUBUH DAN KESEHATAN</span>
+                    <h1>Pusat Kebugaran</h1>
+                    <p>
+                        Bangun tubuh yang sehat, kuat, dan bugar
+                        melalui kebiasaan olahraga yang konsisten.
+                    </p>
+                </div>
+
+                <div class="fitness-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-black">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <span>Total Sesi Latihan</span>
+                        <h2 id="fitnessTotalSessions">0</h2>
+                        <small>Latihan yang diselesaikan</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <span>Total Gerakan</span>
+                        <h2 id="fitnessTotalExercises">0</h2>
+                        <small>Gerakan yang diselesaikan</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span>Total Waktu</span>
+                        <h2 id="fitnessTotalMinutes">0</h2>
+                        <small>Menit berolahraga</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-purple">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <span>Latihan Terakhir</span>
+                        <h2 id="fitnessLastDate" class="fitness-date-value">-</h2>
+                        <small>Tanggal latihan terakhir</small>
+                    </div>
+
+                </div>
+
+                <div class="section-heading fitness-heading">
+                    <div>
+                        <h2>Program Latihan Pemula</h2>
+                        <p>Pilih gerakan dan mulai latihan sesuai kemampuanmu.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-grid" id="exerciseGrid"></div>
+
+                <div class="fitness-workout-panel">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Sesi Latihan Saya</h3>
+                            <p>Centang gerakan yang sudah kamu selesaikan.</p>
+                        </div>
+
+                        <span class="task-counter" id="fitnessCounter">
+                            0 / 5 Selesai
+                        </span>
+                    </div>
+
+                    <div class="fitness-checklist" id="fitnessChecklist"></div>
+
+                    <div class="fitness-progress-area">
+                        <div class="fitness-progress-info">
+                            <span>Kemajuan Latihan</span>
+                            <strong id="fitnessProgressText">0%</strong>
+                        </div>
+
+                        <div class="fitness-progress-bar">
+                            <div id="fitnessProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <button class="fitness-save-button" id="saveFitnessButton">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Simpan Hasil Latihan
+                    </button>
+
+                    <p class="fitness-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Selesaikan gerakan sesuai kemampuanmu sebelum menyimpan sesi.
+                    </p>
+
+                </div>
+
+                <div class="content-card fitness-timer-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Penghitung Waktu Olahraga</h3>
+                            <p>Gunakan penghitung waktu untuk mengatur durasi latihan.</p>
+                        </div>
+
+                        <i class="fa-solid fa-stopwatch timer-heading-icon"></i>
+                    </div>
+
+                    <div class="timer-display" id="fitnessTimer">15:00</div>
+
+                    <p class="timer-caption">Sisa waktu latihan</p>
+
+                    <div class="timer-controls">
+                        <button id="startTimer" class="timer-start">
+                            <i class="fa-solid fa-play"></i>
+                            Mulai
+                        </button>
+
+                        <button id="pauseTimer" class="timer-secondary">
+                            <i class="fa-solid fa-pause"></i>
+                            Jeda
+                        </button>
+
+                        <button id="resetTimer" class="timer-secondary">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Ulangi
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="content-card fitness-history-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Riwayat Latihan</h3>
+                            <p>Catatan perkembangan olahraga yang sudah dilakukan.</p>
+                        </div>
+                    </div>
+
+                    <div id="fitnessHistory"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN KEUANGAN -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="finance">
+
+                <div class="page-header">
+                    <span class="eyebrow">KELOLA KEUANGANMU</span>
+                    <h1>Perencana Keuangan</h1>
+                    <p>
+                        Bangun kebiasaan mengelola uang dengan lebih
+                        teratur dan bertanggung jawab.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-wallet"></i>
+                        <h3>Ruang Pengelolaan Keuangan</h3>
+                        <p>Fitur pencatatan pemasukan dan pengeluaran akan dikembangkan di sini.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN PEMBELAJARAN -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="learning">
+
+                <div class="page-header">
+                    <span class="eyebrow">JANGAN BERHENTI BELAJAR</span>
+                    <h1>Pusat Pembelajaran</h1>
+                    <p>
+                        Tingkatkan pengetahuan dan keterampilan
+                        untuk mendukung masa depanmu.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h3>Ruang Pembelajaran</h3>
+                        <p>Fitur daftar materi dan target belajar akan dikembangkan di sini.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN POLA PIKIR -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="mindset">
+
+                <div class="page-header">
+                    <span class="eyebrow">KEMBANGKAN DIRIMU</span>
+                    <h1>Pengembangan Pola Pikir</h1>
+                    <p>
+                        Bangun pemikiran positif, tingkatkan kedisiplinan,
+                        dan belajar menghadapi tantangan.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-brain"></i>
+                        <h3>Ruang Pengembangan Pola Pikir</h3>
+                        <p>Fitur pengembangan pola pikir akan dikembangkan di sini.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN PERAWATAN DIRI -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="grooming">
+
+                <div class="page-header">
+                    <span class="eyebrow">RAWAT DIRIMU</span>
+                    <h1>Panduan Perawatan Diri</h1>
+                    <p>
+                        Jaga kebersihan, kesehatan, dan penampilan
+                        untuk meningkatkan rasa percaya diri.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-user"></i>
+                        <h3>Ruang Perawatan Diri</h3>
+                        <p>Fitur panduan perawatan diri akan dikembangkan di sini.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN KARIER -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="career">
+
+                <div class="page-header">
+                    <span class="eyebrow">RENCANAKAN MASA DEPANMU</span>
+                    <h1>Perencana Karier</h1>
+                    <p>
+                        Susun tujuan, rencana pendidikan, dan
+                        keterampilan untuk masa depan.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <h3>Ruang Perencanaan Karier</h3>
+                        <p>Fitur perencanaan karier akan dikembangkan di sini.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN JURNAL -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="journal">
+
+                <div class="page-header">
+                    <span class="eyebrow">TULIS CERITAMU</span>
+                    <h1>Jurnal Pribadi</h1>
+                    <p>
+                        Catat pengalaman, pemikiran, dan hal-hal
+                        yang kamu pelajari setiap hari.
+                    </p>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Catatan Pribadi</h3>
+                            <p>Luangkan waktu untuk menuliskan ceritamu.</p>
+                        </div>
+                    </div>
+
+                    <form id="journalForm" class="journal-form">
+
+                        <input
+                            type="text"
+                            id="journalTitle"
+                            placeholder="Judul catatan..."
+                            required
+                        >
+
+                        <textarea
+                            id="journalContent"
+                            rows="5"
+                            placeholder="Tuliskan pengalaman atau pemikiranmu hari ini..."
+                            required
+                        ></textarea>
+
+                        <button type="submit">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Simpan Catatan
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="content-card journal-history-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Daftar Jurnal</h3>
+                            <p>Semua catatan yang sudah kamu simpan.</p>
+                        </div>
+                    </div>
+
+                    <div id="journalList"></div>
+                </div>
+
+            </section>
+
+
+            <!-- ================================== -->
+            <!-- HALAMAN PENCAPAIAN -->
+            <!-- ================================== -->
+
+            <section class="page-section" id="achievement">
+
+                <div class="page-header">
+                    <span class="eyebrow">RAYAKAN PERKEMBANGANMU</span>
+                    <h1>Pencapaian Saya</h1>
+                    <p>
+                        Hargai setiap proses dan kemajuan kecil
+                        yang sudah berhasil kamu capai.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-trophy"></i>
+                        <h3>Daftar Pencapaian</h3>
+                        <p>Fitur pencapaian akan dikembangkan di sini.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="main-footer">
+            <p>© 2026 LEVEL UP. Terus berkembang menjadi lebih baik.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- JavaScript utama -->
+<script src="script.js"></script>
+
+</body>
+</html>
